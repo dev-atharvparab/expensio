@@ -2,7 +2,7 @@
 
 A free, open-source, private money tracker. Track income, spending, budgets, clients and projects. It works offline, installs like a real app, and **your data never leaves your device**.
 
-**Live:** https://expensio.vercel.app
+**Live:** https://expensiotech.vercel.app
 
 ## Features
 - **Home:** kept so far, earned, spent, owed to you, cash in pocket and monthly budgets at a glance.
