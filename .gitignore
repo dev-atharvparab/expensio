@@ -1,0 +1,7 @@
+*.zip
+*.csv
+expensio-backup-*.json
+.DS_Store
+Thumbs.db
+node_modules/
+*-my-data.json

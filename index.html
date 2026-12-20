@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Expensio: private money tracker</title>
+<meta name="description" content="Expensio is a free, open-source, private money tracker: income, spending, budgets, clients and projects. Works offline, installs like an app, keeps your data on your device.">
+<meta property="og:title" content="Expensio: private money tracker">
+<meta property="og:description" content="Free and open source. Track income, spending, budgets, clients and projects. Your data never leaves your device.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Money">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var s=JSON.parse(localStorage.getItem('expensio-v5')||'{}').settings||{};var t=s.theme||'auto';document.documentElement.dataset.theme=t;if(s.privacy)document.documentElement.classList.add('privacy');var l=JSON.parse(localStorage.getItem('expensio-lock')||'{}');var ob=localStorage.getItem('expensio-ob');if(!ob)document.documentElement.classList.add('onb');if(l.hash||(!l.skipped&&ob))document.documentElement.classList.add('locked')}catch(e){}</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side" aria-label="Main navigation">
+    <div class="brand"><img src="assets/icon.svg" alt="" width="34" height="34"><div><b>Expensio</b><span>Money tracker</span></div></div>
+    <button class="btn primary side-add" data-act="add"><svg class="i"><use href="#i-plus"/></svg>Add entry<kbd>N</kbd></button>
+    <nav class="side-nav">
+      <button data-t="home"><svg class="i"><use href="#i-home"/></svg>Home<kbd>1</kbd></button>
+      <button data-t="entries"><svg class="i"><use href="#i-list"/></svg>Entries<kbd>2</kbd></button>
+      <button data-t="projects"><svg class="i"><use href="#i-brief"/></svg>Projects<kbd>3</kbd></button>
+      <button data-t="insights"><svg class="i"><use href="#i-chart"/></svg>Insights<kbd>4</kbd></button>
+      <button data-t="clients"><svg class="i"><use href="#i-users"/></svg>Clients<kbd>5</kbd></button>
+      <button data-t="cash"><svg class="i"><use href="#i-wallet"/></svg>Cash<kbd>6</kbd></button>
+      <button data-t="settings"><svg class="i"><use href="#i-gear"/></svg>Settings<kbd>7</kbd></button>
+    </nav>
+    <div class="side-foot">
+      <button class="icon-btn" data-act="privacy" title="Hide amounts (H)"><svg class="i"><use href="#i-eye"/></svg></button>
+      <button class="icon-btn" data-act="theme" title="Switch theme"><svg class="i"><use href="#i-moon"/></svg></button>
+      <span class="ver" id="ver"></span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="top-l"><h1 id="title">Home</h1><span id="sub" class="mute"></span></div>
+      <div class="top-r">
+        <div class="seg" id="period" role="tablist" aria-label="Period"></div>
+        <button class="icon-btn m-only" data-act="privacy" title="Hide amounts"><svg class="i"><use href="#i-eye"/></svg></button>
+        <button class="icon-btn m-only" data-t="settings" title="Settings"><svg class="i"><use href="#i-gear"/></svg></button>
+      </div>
+    </header>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<nav class="tabs" aria-label="Tabs">
+  <button data-t="home"><svg class="i"><use href="#i-home"/></svg><span>Home</span></button>
+  <button data-t="entries"><svg class="i"><use href="#i-list"/></svg><span>Entries</span></button>
+  <button class="fab" data-act="add" aria-label="Add entry"><svg class="i"><use href="#i-plus"/></svg></button>
+  <button data-t="projects"><svg class="i"><use href="#i-brief"/></svg><span>Projects</span></button>
+  <button data-act="more" id="more-tab"><svg class="i"><use href="#i-grid"/></svg><span>More</span></button>
+</nav>
+
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="grab"></div>
+  <div id="sheet-body"></div>
+</section>
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="App lock" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="update" id="update"><span>A new version is ready.</span><button class="btn small primary" id="reload">Update</button></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7V5a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V6M17 14h.01"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 6V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1M3 12.5h18"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM16 3v4M8 3v4M3 10h18"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M17 7 7 17M16 17H7V8"/></symbol>
+</svg>
+<script src="js/lock.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>
